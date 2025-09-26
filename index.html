@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinamita Farmacia (Offline)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="logo">DG</div>
+      <div class="name" id="businessNameDisplay">Farmacia</div>
+      <button id="toggleSidebar" class="icon-btn" title="Colapsar">☰</button>
+    </div>
+    <nav class="menu">
+      <button class="menu-item" data-section="sales">🧾 Ventas</button>
+      <button class="menu-item" data-section="inventory">📦 Inventario</button>
+      <button class="menu-item" data-section="sales-history">🕒 Historial</button>
+      <button class="menu-item" data-section="reports">📈 Reportes</button>
+      <button class="menu-item" data-section="clients">👥 Clientes</button>
+      <button class="menu-item" data-section="employees">👔 Empleados</button>
+      <button class="menu-item" data-section="suppliers">🚚 Proveedores</button>
+      <button class="menu-item" data-section="settings">⚙️ Configuración</button>
+    </nav>
+  </aside>
+
+  <main id="main" class="main">
+    <!-- Ventas -->
+    <section id="sales" class="section active">
+      <header class="header">
+        <h1>Ventas</h1>
+        <div class="datetime"><span id="currentDate"></span> · <span id="currentTime"></span></div>
+      </header>
+      <div class="grid">
+        <div class="panel">
+          <div class="input-icon">
+            <input id="salesInventorySearch" placeholder="Buscar producto..."/>
+          </div>
+          <div id="salesInventoryList" class="cards"></div>
+          <div id="salesInventoryEmpty" class="empty hidden">No hay productos que coincidan.</div>
+        </div>
+        <div class="panel">
+          <h3>Carrito</h3>
+          <div id="cartList" class="stack"></div>
+          <div id="cartEmptyMessage" class="empty">El carrito está vacío.</div>
+          <div class="totals">
+            <div><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+            <div><span>Impuesto</span>
+              <span><input id="taxInput" type="number" value="0" min="0" class="num"> %</span>
+              <span id="taxValue">$0.00</span>
+            </div>
+            <div><span>Descuento</span>
+              <span><input id="discountInput" type="number" value="0" min="0" class="num"> %</span>
+              <span id="discountValue">$0.00</span>
+            </div>
+          </div>
+          <div class="checkout">
+            <strong>Total: <span id="cartTotal" class="success">$0.00</span></strong>
+            <button id="checkoutBtn" class="btn primary" disabled>Finalizar Venta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inventario -->
+    <section id="inventory" class="section">
+      <header class="header"><h1>Inventario</h1></header>
+      <div class="toolbar">
+        <div class="input-icon">
+          <input id="inventorySearch" placeholder="Buscar producto..."/>
+        </div>
+        <select id="stockFilter">
+          <option value="all">Todo</option>
+          <option value="low">Poco stock</option>
+        </select>
+        <div class="spacer"></div>
+        <button id="exportInventoryBtn" class="btn">Exportar CSV</button>
+        <button id="addProductBtn" class="btn primary">Añadir Producto</button>
+      </div>
+      <div class="panel">
+        <div id="inventoryList" class="cards"></div>
+        <div id="inventoryEmptyMessage" class="empty hidden">No hay productos en inventario.</div>
+      </div>
+    </section>
+
+    <!-- Historial -->
+    <section id="sales-history" class="section">
+      <header class="header"><h1>Historial de Ventas</h1></header>
+      <div class="panel">
+        <div id="salesHistoryList" class="stack"></div>
+        <div id="salesHistoryEmptyMessage" class="empty hidden">No hay ventas registradas.</div>
+      </div>
+    </section>
+
+    <!-- Reportes -->
+    <section id="reports" class="section">
+      <header class="header"><h1>Reportes</h1></header>
+      <div class="metrics grid-3">
+        <div class="metric"><small>Ventas Totales</small><strong id="totalSalesCount">0</strong></div>
+        <div class="metric"><small>Ingresos</small><strong id="netProfit">$0.00</strong></div>
+        <div class="metric"><small>Productos Vendidos</small><strong id="productsSoldCount">0</strong></div>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <label>Desde <input type="date" id="reportStartDate"></label>
+          <label>Hasta <input type="date" id="reportEndDate"></label>
+          <div class="spacer"></div>
+          <button id="exportCsvBtn" class="btn">Exportar CSV</button>
+          <button id="exportPdfBtn" class="btn">Exportar PDF (Imprimir)</button>
+        </div>
+        <div id="chart" class="chart"></div>
+      </div>
+    </section>
+
+    <!-- Clientes -->
+    <section id="clients" class="section">
+      <header class="header"><h1>Clientes</h1></header>
+      <div class="toolbar right">
+        <button id="exportClientsBtn" class="btn">Exportar CSV</button>
+      </div>
+      <div class="panel">
+        <form id="addClientForm" class="grid-2">
+          <input id="clientName" placeholder="Nombre del cliente" required>
+          <input id="clientPhone" placeholder="Teléfono" required>
+          <div class="grid-span-2 right"><button class="btn primary">Guardar</button></div>
+        </form>
+        <div class="divider"></div>
+        <div id="clientsList" class="stack"></div>
+        <div id="clientsEmptyMessage" class="empty hidden">No hay clientes.</div>
+      </div>
+    </section>
+
+    <!-- Empleados -->
+    <section id="employees" class="section">
+      <header class="header"><h1>Empleados</h1></header>
+      <div class="toolbar right">
+        <button id="exportEmployeesBtn" class="btn">Exportar CSV</button>
+      </div>
+      <div class="panel">
+        <form id="addEmployeeForm" class="grid-2">
+          <input id="employeeName" placeholder="Nombre" required>
+          <input id="employeeRole" placeholder="Rol" required>
+          <input id="employeeSchedule" placeholder="Turno">
+          <input id="employeePhone" placeholder="Teléfono" required>
+          <div class="grid-span-2 right"><button class="btn primary">Guardar</button></div>
+        </form>
+        <div class="divider"></div>
+        <div id="employeesList" class="stack"></div>
+        <div id="employeesEmptyMessage" class="empty hidden">No hay empleados.</div>
+      </div>
+    </section>
+
+    <!-- Proveedores -->
+    <section id="suppliers" class="section">
+      <header class="header"><h1>Proveedores</h1></header>
+      <div class="panel">
+        <form id="addSupplierForm" class="grid-3">
+          <input id="supplierName" placeholder="Nombre / Razón social">
+          <input id="supplierContact" placeholder="Contacto">
+          <input id="supplierPhone" placeholder="Teléfono">
+          <div class="grid-span-3 right"><button class="btn primary">Guardar</button></div>
+        </form>
+        <div class="divider"></div>
+        <div id="suppliersList" class="stack"></div>
+        <div id="suppliersEmptyMessage" class="empty hidden">Sin proveedores.</div>
+      </div>
+    </section>
+
+    <!-- Configuración -->
+    <section id="settings" class="section">
+      <header class="header"><h1>Configuración</h1></header>
+      <div class="panel">
+        <div class="grid-2">
+          <label>Nombre del negocio
+            <input id="businessNameInput" placeholder="Dinamita Farmacia">
+          </label>
+          <label>Impuesto por defecto (%)
+            <input id="defaultTaxInput" type="number" min="0" value="0">
+          </label>
+        </div>
+        <div class="right mt-2"><button id="saveSettingsBtn" class="btn primary">Guardar</button></div>
+      </div>
+    </section>
+
+    <section class="panel mt-2">
+      <h3>Logs</h3>
+      <pre id="logs" class="logs"></pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
